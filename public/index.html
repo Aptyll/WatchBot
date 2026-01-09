@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WatchBot - Uptime Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>WatchBot</h1>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Top Row: Status, Config, Stats -->
+            <div class="top-row">
+                <div class="status-card">
+                    <div class="status-indicator" id="statusIndicator">
+                        <div class="status-dot"></div>
+                        <span id="statusText">Initializing...</span>
+                        <input type="text" id="pingTarget" class="ping-target-input" value="--" />
+                    </div>
+                    <div class="status-details">
+                        <div class="detail-item">
+                            <span class="label">Last Ping:</span>
+                            <span id="lastPingTime">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Latency:</span>
+                            <span id="currentLatency">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="config-card">
+                    <h3>Interval</h3>
+                    <div class="interval-selector">
+                        <div class="interval-option" data-interval="1000">
+                            <div class="interval-value">1s</div>
+                            <div class="interval-label">1 second</div>
+                        </div>
+                        <div class="interval-option" data-interval="5000">
+                            <div class="interval-value">5s</div>
+                            <div class="interval-label">5 seconds</div>
+                        </div>
+                        <div class="interval-option" data-interval="10000">
+                            <div class="interval-value">10s</div>
+                            <div class="interval-label">10 seconds</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalPings">0</div>
+                        <div class="stat-label">Total Pings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="successRate">0%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalOutages">0</div>
+                        <div class="stat-label">Outages</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Chart and Outages -->
+            <div class="bottom-row">
+                <div class="chart-card">
+                    <h3>Latency Over Time</h3>
+                    <canvas id="latencyChart"></canvas>
+                </div>
+
+                <div class="outages-card">
+                    <h3>Outage Log</h3>
+                    <div id="outagesList" class="outages-list">
+                        <p class="loading">Loading outages...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
